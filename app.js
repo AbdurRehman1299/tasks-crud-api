@@ -36,7 +36,7 @@ app.get('/tasks/:id', (req, res) => {
 
     if (!task) return res.status(404).json({ error: "Task not found" });
 
-    return res.json(task);
+    res.json(task);
 });
 
 app.post('/tasks', (req, res) => {
@@ -53,6 +53,32 @@ app.post('/tasks', (req, res) => {
     tasks.push(newTask);
 
     res.status(201).json({ message: "Task created successfully", newTask});
+});
+
+app.put('/tasks/:id', (req, res) => {
+    const taskId = parseInt(req.params.id);
+
+    const { title, done } = req.body;
+
+    const updatedTask = tasks.find(t => t.id === taskId);
+
+    if (!updatedTask) return res.status(404).json({ error: "Task not found" });
+
+    if (title !== undefined) updatedTask.title = title;
+    if (done !== undefined) updatedTask.done = done;
+
+    res.status(200).json({ message: "Task updated successfully", updatedTask});
+});
+
+app.delete('/tasks/:id', (req, res) => {
+    const taskId = parseInt(req.params.id);
+
+    const deletedTask = tasks.findIndex(t => t.id === taskId);
+
+    if (deletedTask === -1) return res.status(404).json({ message: "Task not found" });
+
+    tasks.splice(deletedTask, 1);
+    res.status(204).json({ message: "Task deleted successfully" });
 });
 
 app.listen(PORT, () => {
