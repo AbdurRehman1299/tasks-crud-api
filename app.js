@@ -1,9 +1,14 @@
-import express, { json } from "express";
+import express from "express";
+import swaggerUi from "swagger-ui-express";
+
+import { readFile } from "fs/promises";
 
 const app = express();
 const PORT = 3000;
+const openapiDocs = JSON.parse(await readFile("./openapi.json", "utf-8"));
 
 app.use(express.json());
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapiDocs));
 
 let tasks = [
     { id: 1, title: "Learn Express", done: false },
