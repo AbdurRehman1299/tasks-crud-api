@@ -170,9 +170,21 @@ curl http://localhost:3000/tasks
 
 ```json
 [
-    { id: 1, title: "Learn Express", done: false },
-    { id: 2, title: "Build API", done: false },
-    { id: 3, title: "Read Swagger Docs", done: true },
+    { 
+        id: 1,
+        title: "Learn Express", 
+        done: false
+    },
+    { 
+        id: 2,
+        title: "Build API",
+        done: false
+    },
+    { 
+        id: 3,
+        title: "Read Swagger Docs",
+        done: true
+    },
 ]
 ```
 
